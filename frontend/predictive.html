@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Predictive </title>
+    <link rel="stylesheet" href="Twocss.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>📊 Predictive Maintenance</h1>
+</div>
+
+<div class="input-box">
+    <input type="number" id="air_temp" placeholder="Air Temp">
+    <input type="number" id="process_temp" placeholder="Process Temp">
+    <input type="number" id="rpm" placeholder="RPM">
+    <input type="number" id="torque" placeholder="Torque">
+    <input type="number" id="wear" placeholder="Tool Wear">
+    <button onclick="sendInput()">Analyze</button>
+</div>
+
+<div class="cards">
+    <div class="card"><h3>Status</h3><p id="status">--</p></div>
+    <div class="card"><h3>Probability</h3><p id="prob">--</p></div>
+    <div class="card"><h3>Temperature</h3><p id="temp">--</p></div>
+</div>
+
+<div class="chart-grid">
+
+    <div class="chart-box">
+        <h3>Failure Trend</h3>
+        <canvas id="lineChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <h3>Risk Analysis</h3>
+        <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <h3>Health Status</h3>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+</div>
+
+<script src="threejs.js"></script>
+
+</body>
+</html>

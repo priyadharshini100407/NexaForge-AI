@@ -1,0 +1,62 @@
+body {
+    font-family: Arial;
+    background: #eef2f7;
+    text-align: center;
+}
+
+header {
+    background: #2f5d7c;
+    color: white;
+    padding: 15px;
+}
+
+.input-section {
+    margin: 20px;
+}
+
+button {
+    padding: 10px;
+    background: #2f5d7c;
+    color: white;
+    border: none;
+}
+
+.preview img {
+    width: 250px;
+    margin: 15px;
+    border-radius: 10px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    width: 200px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+.charts {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px;
+}
+
+.chart-box {
+    width: 350px;
+    height: 250px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
