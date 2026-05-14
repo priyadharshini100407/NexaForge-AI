@@ -1,93 +1,618 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<title>Smart Manufacturing System</title>
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>NexaForge AI</title>
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href=
+"https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
 
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
-    color: white;
-    text-align: center;
+
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-/* TITLE */
-h1 {
-    margin-top: 50px;
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    radial-gradient(circle at top,
+    #1e3a8a,
+    #0f172a 45%);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    color:white;
 }
 
-/* CARDS */
-.container {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    margin-top: 120px;
-    flex-wrap: wrap;
+/* =========================
+   BACKGROUND GLOW
+========================= */
+
+.bg-glow{
+
+    position:fixed;
+
+    width:500px;
+    height:500px;
+
+    background:
+    rgba(56,189,248,0.18);
+
+    filter:blur(120px);
+
+    border-radius:50%;
+
+    top:-120px;
+    right:-120px;
+
+    z-index:-1;
 }
 
-.card {
-    background: rgba(255,255,255,0.1);
-    padding: 50px;
-    width: 250px;
-    border-radius: 15px;
-    cursor: pointer;
-    transition: 0.3s;
-    box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+.bg-glow2{
+
+    position:fixed;
+
+    width:400px;
+    height:400px;
+
+    background:
+    rgba(37,99,235,0.18);
+
+    filter:blur(120px);
+
+    border-radius:50%;
+
+    bottom:-100px;
+    left:-100px;
+
+    z-index:-1;
 }
 
-.card:hover {
-    transform: scale(1.05);
-    background: rgba(255,255,255,0.2);
+/* =========================
+   HEADER
+========================= */
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:30px 60px;
 }
 
-.icon {
-    font-size: 45px;
-    margin-bottom: 15px;
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
 }
 
-/* BACK BUTTON */
-.back-btn {
-    background: #ff4b2b;
-    border: none;
-    padding: 10px 20px;
-    color: white;
-    cursor: pointer;
-    border-radius: 8px;
-    margin: 20px;
+.logo-icon{
+
+    width:55px;
+    height:55px;
+
+    border-radius:16px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #38bdf8
+    );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    box-shadow:
+    0 10px 25px rgba(37,99,235,0.5);
 }
 
-/* IFRAME */
-iframe {
-    border: none;
+.logo h1{
+
+    font-size:28px;
+
+    font-weight:700;
 }
+
+.live{
+
+    background:
+    rgba(16,185,129,0.15);
+
+    border:1px solid
+    rgba(16,185,129,0.4);
+
+    color:#6ee7b7;
+
+    padding:12px 20px;
+
+    border-radius:30px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    backdrop-filter:blur(10px);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+
+    text-align:center;
+
+    margin-top:40px;
+
+    padding:20px;
+}
+
+.hero h2{
+
+    font-size:58px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+    max-width:900px;
+
+    margin:auto;
+}
+
+.hero p{
+
+    margin-top:25px;
+
+    color:#cbd5e1;
+
+    font-size:18px;
+
+    max-width:780px;
+
+    margin-left:auto;
+    margin-right:auto;
+
+    line-height:1.8;
+}
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+
+.container{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:30px;
+
+    padding:70px;
+}
+
+.card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    border:
+    1px solid rgba(255,255,255,0.1);
+
+    border-radius:30px;
+
+    padding:35px;
+
+    backdrop-filter:blur(16px);
+
+    transition:0.4s;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 10px 35px rgba(0,0,0,0.35);
+}
+
+.card:hover{
+
+    transform:
+    translateY(-10px);
+
+    border-color:
+    rgba(56,189,248,0.5);
+
+    box-shadow:
+    0 20px 45px rgba(56,189,248,0.2);
+}
+
+/* CARD GLOW */
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    background:
+    rgba(56,189,248,0.08);
+
+    border-radius:50%;
+
+    top:-60px;
+    right:-60px;
+}
+
+/* ICON */
+
+.icon{
+
+    width:75px;
+    height:75px;
+
+    border-radius:22px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #38bdf8
+    );
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:34px;
+
+    margin-bottom:25px;
+
+    box-shadow:
+    0 10px 30px rgba(37,99,235,0.4);
+}
+
+/* CARD TEXT */
+
+.card h3{
+
+    font-size:28px;
+
+    margin-bottom:18px;
+}
+
+.card p{
+
+    color:#cbd5e1;
+
+    line-height:1.8;
+
+    font-size:15px;
+
+    margin-bottom:25px;
+}
+
+/* BUTTON */
+
+.card button{
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #38bdf8
+    );
+
+    border:none;
+
+    color:white;
+
+    padding:14px 24px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.card button:hover{
+
+    transform:scale(1.05);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+
+    text-align:center;
+
+    padding:20px;
+
+    color:#94a3b8;
+
+    font-size:14px;
+}
+
+/* =========================
+   IFRAME PAGE
+========================= */
+
+.page-view{
+
+    width:100%;
+
+    height:100vh;
+}
+
+/* BACK BUTTON RIGHT SIDE */
+
+.back-btn{
+
+    position:fixed;
+
+    top:20px;
+
+    right:20px;
+
+    z-index:999;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ef4444,
+        #f97316
+    );
+
+    border:none;
+
+    color:white;
+
+    padding:14px 24px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    box-shadow:
+    0 10px 30px rgba(239,68,68,0.3);
+
+    transition:0.3s;
+}
+
+.back-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 14px 35px rgba(249,115,22,0.4);
+}
+
+iframe{
+
+    width:100%;
+    height:100vh;
+
+    border:none;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .hero h2{
+
+        font-size:40px;
+    }
+
+    .container{
+
+        padding:30px;
+    }
+
+    .header{
+
+        flex-direction:column;
+
+        gap:20px;
+    }
+}
+
 </style>
 
 </head>
 
 <body>
 
+<div class="bg-glow"></div>
+<div class="bg-glow2"></div>
+
 <div id="mainContent">
 
-    <h1>🏭 NexaForge AI (AI -BASED SMART MANUFACTURING DASHBOARD)</h1>
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+
+                ⚙
+
+            </div>
+
+            <h1>NexaForge AI</h1>
+
+        </div>
+
+        <div class="live">
+
+            ● AI SYSTEM ONLINE
+
+        </div>
+
+    </div>
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <h2>
+
+            AI-Powered Smart Manufacturing Platform
+
+        </h2>
+
+        <p>
+
+            NexaForge AI integrates predictive maintenance,
+            intelligent defect detection, and production
+            optimization into one enterprise-grade industrial
+            analytics ecosystem for Industry 4.0 environments.
+
+        </p>
+
+    </div>
+
+    <!-- CARDS -->
 
     <div class="container">
 
-        <div class="card" onclick="loadPage('predictive.html')">
+        <!-- CARD 1 -->
+
+        <div class="card">
+
             <div class="icon">🔧</div>
+
             <h3>Predictive Maintenance</h3>
+
+            <p>
+
+                Analyze machine behavior, monitor failure
+                probability, and detect operational risks
+                using real-time AI-powered maintenance analytics.
+
+            </p>
+
+            <button onclick=
+            "loadPage('predictive.html')">
+
+                Open Dashboard
+
+            </button>
+
         </div>
 
-        <div class="card" onclick="loadPage('defect.html')">
+        <!-- CARD 2 -->
+
+        <div class="card">
+
             <div class="icon">🔍</div>
+
             <h3>Defect Detection</h3>
+
+            <p>
+
+                Perform automated visual inspection and
+                AI-based product defect classification
+                using advanced industrial image analytics.
+
+            </p>
+
+            <button onclick=
+            "loadPage('defect.html')">
+
+                Open Dashboard
+
+            </button>
+
         </div>
 
-        <div class="card" onclick="loadPage('optimization.html')">
+        <!-- CARD 3 -->
+
+        <div class="card">
+
             <div class="icon">📊</div>
+
             <h3>Production Optimization</h3>
+
+            <p>
+
+                Optimize production efficiency, reduce
+                operational risk, and improve manufacturing
+                output with intelligent decision analytics.
+
+            </p>
+
+            <button onclick=
+            "loadPage('optimization.html')">
+
+                Open Dashboard
+
+            </button>
+
         </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        © 2026 NexaForge AI • Smart Manufacturing Suite
 
     </div>
 
@@ -95,14 +620,34 @@ iframe {
 
 <script>
 
-function loadPage(page) {
-    document.getElementById("mainContent").innerHTML = `
-        <button class="back-btn" onclick="goHome()">⬅ Back</button>
-        <iframe src="${page}" width="100%" height="650px"></iframe>
+/* =========================
+   LOAD PAGE
+========================= */
+
+function loadPage(page){
+
+    document.getElementById(
+        "mainContent"
+    ).innerHTML = `
+
+    <button class="back-btn"
+    onclick="goHome()">
+
+        ⬅ Back to Dashboard
+
+    </button>
+
+    <iframe src="${page}"></iframe>
+
     `;
 }
 
-function goHome() {
+/* =========================
+   HOME
+========================= */
+
+function goHome(){
+
     location.reload();
 }
 

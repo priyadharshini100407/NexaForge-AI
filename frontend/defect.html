@@ -1,53 +1,170 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Defect Detection</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Defect Detection Dashboard</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
 
 <body>
 
-<header>
-    <h1>🏭 Defect Detection</h1>
-</header>
+    <!-- HEADER -->
 
-<div class="input-section">
-    <input type="file" id="fileInput">
-    <button onclick="analyze()">Analyze</button>
-</div>
+    <div class="header">
 
-<div class="preview">
-    <img id="preview">
-</div>
+        <h1>🔍 AI Defect Detection Dashboard</h1>
 
-<div class="cards">
+    
 
-    <div class="card">
-        <h3>Defect</h3>
-        <p id="defect">--</p>
     </div>
 
-    <div class="card">
-        <h3>Defect Type</h3>
-        <p id="type">--</p>
+    <!-- INPUT SECTION -->
+
+    <div class="upload-section">
+
+        <label class="upload-box">
+
+            <input type="file" id="fileInput">
+
+            <span>📁 Upload Product Image</span>
+
+        </label>
+
+        <button onclick="analyze()">
+            Analyze Defect
+        </button>
+
     </div>
 
-</div>
+    <!-- MAIN GRID -->
 
-<div class="charts">
+    <div class="dashboard-grid">
 
-    <div class="chart-box">
-        <canvas id="lineChart"></canvas>
+        <!-- LEFT PANEL -->
+
+        <div class="left-panel">
+
+            <!-- IMAGE -->
+
+            <div class="glass-card image-card">
+
+                <h2>Inspection Preview</h2>
+
+                <div class="preview-container">
+
+                    <img id="preview">
+
+                </div>
+
+            </div>
+
+            <!-- CHARTS -->
+
+            <div class="chart-grid">
+
+                <div class="glass-card chart-card">
+
+                    <h2>Detection History</h2>
+
+                    <canvas id="lineChart"></canvas>
+
+                </div>
+
+                <div class="glass-card chart-card">
+
+                    <h2>Defect Distribution</h2>
+
+                    <canvas id="pieChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="right-panel">
+
+            <!-- RESULT -->
+
+            <div class="glass-card result-card">
+
+                <h2>Detection Result</h2>
+
+                <div class="result-box">
+
+                    <div class="result-item">
+
+                        <span>Defect Status</span>
+
+                        <h1 id="defect">--</h1>
+
+                    </div>
+
+                    <div class="result-item">
+
+                        <span>Defect Type</span>
+
+                        <h1 id="type">--</h1>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ALERT -->
+
+            <div class="glass-card alert-card">
+
+                <h2>System Alert</h2>
+
+                <div id="alertBox">
+
+                    Waiting for inspection...
+
+                </div>
+
+            </div>
+
+            <!-- ANALYTICS -->
+
+            <div class="glass-card analytics-card">
+
+                <h2>Inspection Analytics</h2>
+
+                <table>
+
+                    <tr>
+                        <th>Status</th>
+                        <th>Type</th>
+                    </tr>
+
+                    <tr>
+                        <td id="tableStatus">--</td>
+                        <td id="tableType">--</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="chart-box">
-        <canvas id="pieChart"></canvas>
-    </div>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>

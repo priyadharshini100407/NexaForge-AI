@@ -1,74 +1,400 @@
 let history = [];
 
-const lineChart = new Chart(document.getElementById("lineChart"), {
-    type: 'line',
-    data: {
-        labels: [],
-        datasets: [{
-            label: 'Efficiency Trend',
-            data: []
-        }]
-    },
-    options: { responsive: true, maintainAspectRatio: false }
-});
 
-const barChart = new Chart(document.getElementById("barChart"), {
-    type: 'bar',
-    data: {
-        labels: ['Temp', 'Torque', 'Wear'],
-        datasets: [{
-            label: 'Risk',
-            data: [0, 0, 0]
-        }]
-    },
-    options: { responsive: true, maintainAspectRatio: false }
-});
+// ==============================
+// LINE CHART
+// ==============================
 
-function optimize() {
+const lineChart = new Chart(
 
-    let temp = parseFloat(document.getElementById("temp").value);
-    let rpm = parseFloat(document.getElementById("rpm").value);
-    let torque = parseFloat(document.getElementById("torque").value);
-    let wear = parseFloat(document.getElementById("wear").value);
+    document.getElementById("lineChart"),
 
-    let efficiency = 100;
+    {
 
-    if (temp > 320) efficiency -= 20;
-    if (torque > 65) efficiency -= 15;
-    if (wear > 200) efficiency -= 10;
+        type: 'line',
 
-    let status = efficiency > 80 ? "Optimal" : efficiency > 60 ? "Moderate" : "Critical";
+        data: {
 
-    let optimalRPM = rpm > 1600 ? rpm - 200 : rpm + 100;
+            labels: [],
 
-    let output = Math.round(500 + efficiency * 2);
+            datasets: [
 
-    let decision = "";
+                {
 
-    if (status === "Critical")
-        decision = "Reduce load & replace tool";
-    else if (status === "Moderate")
-        decision = "Adjust RPM slightly";
-    else
-        decision = "System running optimally";
+                    label: 'Efficiency Trend',
 
-    document.getElementById("status").innerText = status;
-    document.getElementById("efficiency").innerText = efficiency + "%";
-    document.getElementById("optRPM").innerText = optimalRPM;
-    document.getElementById("output").innerText = output + " units/hr";
-    document.getElementById("decision").innerText = decision;
+                    data: [],
 
-    // Charts
-    history.push(efficiency);
+                    borderColor: '#38bdf8',
 
-    lineChart.data.labels.push(history.length);
-    lineChart.data.datasets[0].data = history;
-    lineChart.update();
+                    backgroundColor:
+                    'rgba(56,189,248,0.2)',
 
-    barChart.data.datasets[0].data = [
-        temp > 320 ? 1 : 0,
-        torque > 65 ? 1 : 0,
-        wear > 200 ? 1 : 0
-    ];
-    barChart.update();
+                    fill: true,
+
+                    tension: 0.4,
+
+                    pointRadius: 4
+
+                }
+
+            ]
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    labels: {
+
+                        color: 'white'
+                    }
+                }
+            },
+
+            scales: {
+
+                x: {
+
+                    ticks: {
+
+                        color: 'white'
+                    },
+
+                    grid: {
+
+                        color:
+                        'rgba(255,255,255,0.1)'
+                    }
+                },
+
+                y: {
+
+                    ticks: {
+
+                        color: 'white'
+                    },
+
+                    grid: {
+
+                        color:
+                        'rgba(255,255,255,0.1)'
+                    }
+                }
+            }
+        }
+    }
+);
+
+
+// ==============================
+// BAR CHART
+// ==============================
+
+const barChart = new Chart(
+
+    document.getElementById("barChart"),
+
+    {
+
+        type: 'bar',
+
+        data: {
+
+            labels: [
+
+                'Temperature',
+                'Torque',
+                'Wear'
+
+            ],
+
+            datasets: [
+
+                {
+
+                    label: 'Risk Level',
+
+                    data: [0, 0, 0],
+
+                    backgroundColor: [
+
+                        '#ef4444',
+                        '#f59e0b',
+                        '#38bdf8'
+
+                    ],
+
+                    borderRadius: 10
+                }
+
+            ]
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    labels: {
+
+                        color: 'white'
+                    }
+                }
+            },
+
+            scales: {
+
+                x: {
+
+                    ticks: {
+
+                        color: 'white'
+                    },
+
+                    grid: {
+
+                        color:
+                        'rgba(255,255,255,0.1)'
+                    }
+                },
+
+                y: {
+
+                    ticks: {
+
+                        color: 'white'
+                    },
+
+                    grid: {
+
+                        color:
+                        'rgba(255,255,255,0.1)'
+                    }
+                }
+            }
+        }
+    }
+);
+
+
+// ==============================
+// OPTIMIZATION FUNCTION
+// ==============================
+
+async function optimize(){
+
+    // INPUT VALUES
+
+    let temp =
+    parseFloat(
+        document.getElementById("temp").value
+    );
+
+    let rpm =
+    parseFloat(
+        document.getElementById("rpm").value
+    );
+
+    let torque =
+    parseFloat(
+        document.getElementById("torque").value
+    );
+
+    let wear =
+    parseFloat(
+        document.getElementById("wear").value
+    );
+
+    // VALIDATION
+
+    if(
+
+        isNaN(temp) ||
+        isNaN(rpm) ||
+        isNaN(torque) ||
+        isNaN(wear)
+
+    ){
+
+        alert(
+            "Please fill all input fields."
+        );
+
+        return;
+    }
+
+    try{
+
+        // ==============================
+        // API REQUEST
+        // ==============================
+
+        const res = await fetch(
+
+            "http://127.0.0.1:5000/optimize",
+
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type":
+                    "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    temp: temp,
+
+                    rpm: rpm,
+
+                    torque: torque,
+
+                    wear: wear
+                })
+            }
+        );
+
+        const data = await res.json();
+
+        // ==============================
+        // UPDATE TOP CARDS
+        // ==============================
+
+        document.getElementById("status")
+        .innerText = data.status;
+
+        document.getElementById("efficiency")
+        .innerText =
+        data.efficiency + "%";
+
+        document.getElementById("optRPM")
+        .innerText =
+        data.optimal_rpm;
+
+        // ==============================
+        // UPDATE PRODUCTION CARD
+        // ==============================
+
+        document.getElementById("output")
+        .innerText =
+        data.production_output +
+        " units/hr";
+
+        document.getElementById("decision")
+        .innerText =
+        data.decision;
+
+        // ==============================
+        // UPDATE TABLE
+        // ==============================
+
+        document.getElementById("tableTemp")
+        .innerText = temp;
+
+        document.getElementById("tableRPM")
+        .innerText = rpm;
+
+        document.getElementById("tableTorque")
+        .innerText = torque;
+
+        document.getElementById("tableWear")
+        .innerText = wear;
+
+        // ==============================
+        // STATUS COLORS
+        // ==============================
+
+        if(data.status === "Critical"){
+
+            document.getElementById("status")
+            .style.color = "#ef4444";
+
+            document.getElementById("alertBox")
+            .innerHTML =
+
+            "⚠ Critical operational " +
+            "condition detected.<br>" +
+
+            "Immediate optimization " +
+            "recommended.";
+
+        }
+
+        else if(
+            data.status === "Moderate"
+        ){
+
+            document.getElementById("status")
+            .style.color = "#f59e0b";
+
+            document.getElementById("alertBox")
+            .innerHTML =
+
+            "⚠ Moderate efficiency " +
+            "degradation detected.<br>" +
+
+            "Monitor system closely.";
+
+        }
+
+        else{
+
+            document.getElementById("status")
+            .style.color = "#10b981";
+
+            document.getElementById("alertBox")
+            .innerHTML =
+
+            "✅ Production line operating " +
+            "at optimal efficiency.";
+        }
+
+        // ==============================
+        // UPDATE LINE CHART
+        // ==============================
+
+        history.push(data.efficiency);
+
+        lineChart.data.labels.push(
+            history.length
+        );
+
+        lineChart.data.datasets[0].data =
+        history;
+
+        lineChart.update();
+
+        // ==============================
+        // UPDATE BAR CHART
+        // ==============================
+
+        barChart.data.datasets[0].data =
+        data.risks;
+
+        barChart.update();
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+        alert(
+            "Backend connection failed."
+        );
+    }
 }

@@ -1,69 +1,201 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Production Optimization </title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Production Optimization Dashboard</title>
+
     <link rel="stylesheet" href="3style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
 
 <body>
 
-<header>
-    <h1>⚙ Production Optimization</h1>
-</header>
+    <!-- HEADER -->
 
-<div class="inputs">
-    <input type="number" id="temp" placeholder="Temperature">
-    <input type="number" id="rpm" placeholder="RPM">
-    <input type="number" id="torque" placeholder="Torque">
-    <input type="number" id="wear" placeholder="Tool Wear">
-    <button onclick="optimize()">Optimize</button>
-</div>
+    <div class="header">
 
-<div class="cards">
+        <h1>⚙ AI Production Optimization</h1>
 
-    <div class="card">
-        <h3>Status</h3>
-        <p id="status">--</p>
+        
     </div>
 
-    <div class="card">
-        <h3>Efficiency</h3>
-        <p id="efficiency">--</p>
+    <!-- INPUT SECTION -->
+
+    <div class="input-section">
+
+        <input type="number"
+               id="temp"
+               placeholder="Temperature">
+
+        <input type="number"
+               id="rpm"
+               placeholder="RPM">
+
+        <input type="number"
+               id="torque"
+               placeholder="Torque">
+
+        <input type="number"
+               id="wear"
+               placeholder="Tool Wear">
+
+        <button onclick="optimize()">
+
+            Optimize Production
+
+        </button>
+
     </div>
 
-    <div class="card">
-        <h3>Optimal RPM</h3>
-        <p id="optRPM">--</p>
+    <!-- TOP CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>System Status</h3>
+
+            <p id="status">--</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Efficiency</h3>
+
+            <p id="efficiency">--</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Optimal RPM</h3>
+
+            <p id="optRPM">--</p>
+
+        </div>
+
     </div>
 
-</div>
+    <!-- DASHBOARD GRID -->
 
-<div class="cards">
+    <div class="dashboard-grid">
 
-    <div class="card">
-        <h3>Production Output</h3>
-        <p id="output">--</p>
+        <!-- LEFT -->
+
+        <div class="left-panel">
+
+            <div class="glass-card large-card">
+
+                <h2>Efficiency Trend</h2>
+
+                <canvas id="lineChart"></canvas>
+
+            </div>
+
+            <div class="bottom-grid">
+
+                <div class="glass-card">
+
+                    <h2>Risk Analytics</h2>
+
+                    <canvas id="barChart"></canvas>
+
+                </div>
+
+                <div class="glass-card production-card">
+
+                    <h2>Production Metrics</h2>
+
+                    <div class="metric">
+
+                        <span>Production Output</span>
+
+                        <h1 id="output">--</h1>
+
+                    </div>
+
+                    <div class="metric">
+
+                        <span>Optimization Decision</span>
+
+                        <h3 id="decision">--</h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="right-panel">
+
+            <div class="glass-card alert-card">
+
+                <h2>System Alerts</h2>
+
+                <div id="alertBox">
+
+                    Waiting for optimization analysis...
+
+                </div>
+
+            </div>
+
+            <div class="glass-card analytics-card">
+
+                <h2>Operational Analytics</h2>
+
+                <table>
+
+                    <tr>
+
+                        <th>Temperature</th>
+                        <th>RPM</th>
+
+                    </tr>
+
+                    <tr>
+
+                        <td id="tableTemp">--</td>
+                        <td id="tableRPM">--</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Torque</th>
+                        <th>Wear</th>
+
+                    </tr>
+
+                    <tr>
+
+                        <td id="tableTorque">--</td>
+                        <td id="tableWear">--</td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="card">
-        <h3>Decision</h3>
-        <p id="decision">--</p>
-    </div>
-
-</div>
-
-<div class="charts">
-    <div class="chart-box">
-        <canvas id="lineChart"></canvas>
-    </div>
-
-    <div class="chart-box">
-        <canvas id="barChart"></canvas>
-    </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="3script.js"></script>
+    <script src="3script.js"></script>
 
 </body>
 </html>
